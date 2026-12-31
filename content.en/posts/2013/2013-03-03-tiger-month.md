@@ -8,6 +8,8 @@ tags:
 categories:
   - "Fenzita"
 translationKey: "2013-03-03-tiger-month"
+aliases:
+  - "/posts/2013/2013-03-03-keystories-tiger-month/"
 ---
 
 1. In the autumn of the renchen year, a man surnamed Shao of Qingyang suddenly turned into a snake, swallowed a court runner, and burrowed into the earth. The cause, they said, was that his fruit cart had been confiscated and his livelihood destroyed. His wife and daughter sometimes saw him online on his phone. When they asked where he was, he replied only: in the mountains. Two months later, the wife and daughter also vanished.

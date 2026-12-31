@@ -42,10 +42,18 @@
     color-scheme: dark;
 }
 
-/* 列表页统一主纸面底色 */
+/* 全站基础排版与底色（霞鹜文楷 → 苹方 → 微软雅黑 → 无衬线） */
 body,
 .list {
     background: var(--theme);
+    color: var(--primary);
+    font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-weight: 300;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-weight: 500;
     color: var(--primary);
 }
 
@@ -85,30 +93,43 @@ body::before {
 .sidebar-action-icon,
 .lang-text-toggle,
 .post-content pre,
-.post-content .highlight {
+.post-content .highlight,
+#searchInput,
+#searchResults li {
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
 
-/*
- * 全站字体覆盖
- * 回退顺序：霞鹜文楷 → 苹方 → 微软雅黑 → 无衬线
- */
-body {
-    font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-weight: 300;
+/* ===========================
+ * 全站双栏布局（从 4 个模板合并而来）
+ * =========================== */
+.main {
+    max-width: 1400px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 2rem 1rem !important;
 }
 
-/* 标题用 Medium 字重，更醒目 */
-h1, h2, h3, h4, h5, h6 {
-    font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-weight: 500;
-    color: var(--primary);
+.nav {
+    display: none !important;
 }
 
-/* 侧栏：浅灰纸面 + 1px 圆角线框 */
+.home-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 4rem;
+    width: 100%;
+}
+
+/* 左侧边栏：固定不滚动 + 浅灰石质底面 + 1px 圆角线框 */
 .home-sidebar {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
     background: var(--sidebar-bg);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -120,6 +141,7 @@ h1, h2, h3, h4, h5, h6 {
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
+    width: 100%;
 }
 
 .site-title-block {
@@ -127,8 +149,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
     margin: 0;
     min-width: 0;
+}
+
+.site-title a {
+    color: var(--primary);
+    text-decoration: none;
 }
 
 .site-subtitle {
@@ -138,6 +168,52 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.3;
 }
 
+.sidebar-desc {
+    color: var(--secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-nav a {
+    padding: 0.5rem 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+    text-decoration: none;
+    transition: padding-left 0.15s ease;
+}
+
+.sidebar-nav a:hover {
+    padding-left: 0.5rem;
+}
+
+.sidebar-tags {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-tags h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+}
+
+.sidebar-counter {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
+/* 侧栏操作图标、明暗切换、语言切换 */
 .sidebar-action-icon,
 .custom-theme-toggle {
     display: inline-flex;
@@ -157,6 +233,31 @@ h1, h2, h3, h4, h5, h6 {
 .custom-theme-toggle:hover {
     background: var(--tertiary);
     border-color: var(--border-strong);
+}
+
+.custom-theme-toggle {
+    position: relative;
+    background: none;
+    cursor: pointer;
+    z-index: 9999;
+}
+
+.theme-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+.theme-icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-icon-sun {
+    display: block;
+}
+
+html[data-theme="dark"] .theme-icon-moon {
+    display: none;
 }
 
 .lang-text-toggle {
@@ -182,31 +283,32 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--border-strong);
 }
 
-.custom-theme-toggle {
-    position: relative;
-    background: none;
-    cursor: pointer;
+.sidebar-lang-row {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 0.25rem;
 }
 
-.theme-icon {
-    position: absolute;
-    inset: 0;
-    margin: auto;
+.sidebar-icon-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
 }
 
-.theme-icon-sun {
-    display: none;
+.sidebar-icon-links svg {
+    width: 1.15rem;
+    height: 1.15rem;
 }
 
-html[data-theme="dark"] .theme-icon-sun {
-    display: block;
+/* 细线胶囊标签 */
+.tag-item {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    margin: 0 0.5rem 0.5rem 0;
 }
 
-html[data-theme="dark"] .theme-icon-moon {
-    display: none;
-}
-
-/* 细线胶囊标签（参考墨水屏卡片风格） */
 .tag-item,
 .post-tags a {
     background: transparent !important;
@@ -227,51 +329,173 @@ html[data-theme="dark"] .theme-icon-moon {
     color: var(--secondary);
 }
 
-.sidebar-lang-row {
+/* ===========================
+ * 首页与列表页
+ * =========================== */
+.home-content {
+    width: 100%;
+}
+
+.home-content h2,
+.list-heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 2.5rem 0;
+}
+
+.list-heading-count {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--secondary);
+    margin-left: 0.5rem;
+}
+
+.post-item {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-item h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 0.8rem 0;
+}
+
+.list-page .post-item h3 {
+    font-size: 1.4rem;
+    margin: 0 0 0.6rem 0;
+}
+
+.post-item h3 a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.post-item h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+}
+
+.post-meta {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    margin: 0 0 1rem 0;
+}
+
+.list-page .post-meta {
+    font-size: 0.9rem;
+    margin: 0 0 0.8rem 0;
+}
+
+.post-item p {
+    color: var(--primary);
+    line-height: 1.8;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* ===========================
+ * 归档页
+ * =========================== */
+.archive-year {
+    margin-bottom: 3rem;
+}
+
+.archive-year h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+}
+
+.archive-item {
     display: flex;
-    justify-content: flex-start;
-    padding-top: 0.25rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 0.4rem 0;
 }
 
-.sidebar-icon-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
+.archive-date {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    min-width: 60px;
+    flex-shrink: 0;
 }
 
-.sidebar-icon-links svg {
-    width: 1.15rem;
-    height: 1.15rem;
+.archive-item a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
-/* 分页、返回顶部与上下篇：1px 线框 */
-.my-pagination a,
-.paginav a,
-.top-link {
-    background: transparent;
+.archive-item a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+}
+
+/* ===========================
+ * 搜索页（1px 线框墨水屏风格）
+ * =========================== */
+.search-page h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem 0;
+}
+
+#searchbox input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--primary);
+    background: var(--sidebar-bg);
     border: 1px solid var(--border);
     border-radius: 6px;
-    color: var(--primary);
-    transition: background 0.15s ease, border-color 0.15s ease;
+    outline: none;
+    transition: border-color 0.15s ease;
 }
 
-.my-pagination a:hover,
-.paginav a:hover,
-.top-link:hover {
-    background: var(--tertiary);
+#searchbox input:focus {
     border-color: var(--border-strong);
 }
 
-.paginav {
+#searchResults {
+    margin-top: 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+#searchResults li {
     background: transparent;
-    border: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.top-link {
+#searchResults li:hover,
+#searchResults li.focus {
     background: var(--sidebar-bg);
+    border-color: var(--border-strong);
 }
 
-/* 正文链接与引用块：黑白灰三阶克制配色 */
+/* ===========================
+ * 文章正文、引用、代码、表格
+ * =========================== */
+.post-content img {
+    max-width: 60%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
 .post-content a {
     color: var(--primary);
     box-shadow: none !important;
@@ -292,7 +516,6 @@ html[data-theme="dark"] .theme-icon-moon {
     border-radius: 0 6px 6px 0;
 }
 
-/* 行内代码与代码块：浅灰纸底 + 1px 细线边框 */
 .post-content code {
     background: var(--code-bg);
     color: var(--primary);
@@ -315,7 +538,6 @@ html[data-theme="dark"] .theme-icon-moon {
     border: none !important;
 }
 
-/* 表格：1px 印刷细线 */
 .post-content table th,
 .post-content table td {
     border: 1px solid var(--border);
@@ -323,6 +545,49 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 .post-content table th {
+    background: var(--sidebar-bg);
+}
+
+/* ===========================
+ * 分页、上下篇、返回顶部、页脚
+ * =========================== */
+.my-pagination {
+    text-align: center;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.my-pagination a,
+.paginav a,
+.top-link {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--primary);
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.my-pagination a {
+    padding: 0.5rem 1rem;
+}
+
+.my-pagination a:hover,
+.paginav a:hover,
+.top-link:hover {
+    background: var(--tertiary);
+    border-color: var(--border-strong);
+}
+
+.paginav {
+    background: transparent;
+    border: none;
+}
+
+.top-link {
     background: var(--sidebar-bg);
 }
 
@@ -341,8 +606,32 @@ html[data-theme="dark"] .theme-icon-moon {
     border-bottom-color: var(--border-strong);
 }
 
+/* ===========================
+ * 移动端自适应
+ * =========================== */
 @media (max-width: 900px) {
+    .home-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
     .home-sidebar {
+        position: static;
         padding: 1.25rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .sidebar-nav a:hover {
+        padding-left: 0;
+    }
+
+    .post-content img {
+        max-width: 100%;
     }
 }

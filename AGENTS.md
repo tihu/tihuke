@@ -304,5 +304,12 @@ tihu-hugo-blog/
   - `on-this-day.en.json`（`192,309` bytes，366 天共 **1,098 条**英文译文，含 Twitter 1,063 条 + 饭否 35 条，Drive ID：`1purokimbJTHh9XMQNdLOoSq2qfYtqTW5`）
 - **2026-12-31 恢复与备份**：本地文件夹失踪后已从 GitHub 恢复，并新增文章 `content/posts/2026/2026-12-31-readlist.md`（中文文章总数现为 **410 篇**）。已在 Google 云盘建立私有备份目录 `HugoBlogs_Backups`（ID：`1X7AvIxaFa7nzF8qpjFK6vrBUY-QjfjFE`），并配置每周日 22:00（`Asia/Shanghai`）自动备份，仅保留最近 4 周。
 - **协作分工更新（2026-12-31）**：由 **Antigravity（Gemini）** 主力管理，**DeepSeek（DeepSeek Harness）** 保持副理权限；主力额度不足且需更新网站时，由 DeepSeek 接手更新远端仓库。
+- **2026-12-31 站点全面优化**：
+  - 主题与排版：启用 `Carta Stone` 墨水屏白天模式（`#EFEFE9` / `#E5E6DF` / `#2B2B2B` + 纤维纹理 + 1px 胶囊线框），并设 `defaultTheme = "light"`（仅手动点击月亮图标才切换夜间反白模式）。
+  - 架构合并：将 4 个模板中重复的 578 行内联 CSS 统一收口到 `assets/css/extended/blank.css`，补充双栏 `search.html` 并在中英文侧栏加入「搜索 / Search」入口。
+  - 细节与资源：补齐 `static/` 全套 Carta Stone 印章风格 Favicon（`favicon.ico` / `favicon.svg` / `favicon-16x16.png` / `favicon-32x32.png` / `apple-touch-icon.png` / `safari-pinned-tab.svg`），`theme-color` 同步为 `#EFEFE9`；字体 CDN 锁定 `lxgw-wenkai-webfont@1.7.0`；4 张封面 JPG 转为 WebP（体积减少约 39%）；修复 `sidebar.html` `counter_probe` 子路径 404（改用 `.Permalink`）。
+  - 元数据与清理：修复 `2026-04-18-budai.md` 标签笔误 `诸仙众神那 → 诸仙众神`、移除 `2007-09-30-i-love-8m.md` 开头空行、去重 2 组重复英文译文并保留 alias 重定向；清理 `backup/`、已追踪 `.DS_Store`、`FENZITA_TRANSLATION_INVENTORY.md`、`FENZITA_SAMPLE_BATCH.md` 及外层空 `.git`；将 `origin/HEAD` 指向 `origin/main`。
+- **待办 / 后续规划**：
+  - [ ] 替换第三方 `busuanzi` 访客统计及隐藏 iframe 探测方案（考虑改用 Cloudflare Web Analytics 或 Umami；2026-12-31 用户决定暂缓，待日后有空处理）。
 - **环境现状**：原根目录 `X/`、`访校记录数据看板/`、`_holding/`、`_archive/` 在 12 月底失踪事件后已不在当前工作区；但访校看板网页版仍在 `static/kh7m2q9v/amy-n4p8x6r2/index.html`，推文/饭否核心文本已归档至 Google 云盘 `HugoBlogs_Backups/on-this-day-archive`。
 - 2026-12-17 历史备注：曾重写本文件并归档旧模型系统文件至 `_archive`。

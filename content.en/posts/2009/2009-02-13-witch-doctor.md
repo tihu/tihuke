@@ -8,6 +8,8 @@ tags:
 categories:
   - "Fenzita"
 translationKey: "2009-02-13-witch-doctor"
+aliases:
+  - "/posts/2009/2009-02-13-nine-stories-six/"
 ---
 
 *Nine Stories private writing project group · Google collaboration platform*

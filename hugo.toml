@@ -26,6 +26,10 @@ canonifyURLs = true
         name = "归档"
         url = "/archives/"
         weight = 2
+      [[languages.zh.menu.main]]
+        name = "搜索"
+        url = "/search/"
+        weight = 3
 
   [languages.en]
     locale = "en-us"
@@ -46,6 +50,10 @@ canonifyURLs = true
         name = "Archive"
         url = "/archives/"
         weight = 2
+      [[languages.en.menu.main]]
+        name = "Search"
+        url = "/search/"
+        weight = 3
 
 [taxonomies]
   category = "categories"
@@ -59,6 +67,10 @@ canonifyURLs = true
   ShowPostNavLinks = true
   mainSections = ["posts"]
   disableLangToggle = true
+
+[params.assets]
+  theme_color = "#EFEFE9"
+  msapplication_TileColor = "#EFEFE9"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
