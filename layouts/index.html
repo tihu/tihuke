@@ -194,20 +194,7 @@
   border-radius: 4px;
 }
 
-/* 明暗模式变量适配，与 PaperMod 保持一致，使用 data-theme 属性 */
-:root {
-  --primary: #222;
-  --secondary: #666;
-  --tertiary: #f5f5f5;
-  --border: #e5e5e5;
-}
-
-[data-theme="dark"] {
-  --primary: #ddd;
-  --secondary: #aaa;
-  --tertiary: #2d2d2d;
-  --border: #444;
-}
+/* 明暗模式变量统一由 assets/css/extended/blank.css 管理 */
 
 /* 移动端自适应 */
 @media (max-width: 900px) {

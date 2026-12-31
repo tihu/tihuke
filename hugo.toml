@@ -9,8 +9,8 @@ canonifyURLs = true
 
 [languages]
   [languages.zh]
-    languageCode = "zh-cn"
-    languageName = "中文"
+    locale = "zh-cn"
+    label = "中文"
     title = "醍醐堂記_TihuBlogs"
     weight = 1
     contentDir = "content"
@@ -28,8 +28,8 @@ canonifyURLs = true
         weight = 2
 
   [languages.en]
-    languageCode = "en-us"
-    languageName = "English"
+    locale = "en-us"
+    label = "English"
     title = "Tihu Hall Notes"
     weight = 2
     contentDir = "content.en"
@@ -53,7 +53,7 @@ canonifyURLs = true
 
 [params]
   author = "Tihu"
-  defaultTheme = "auto"
+  defaultTheme = "light"
   ShowReadingTime = true
   ShowShareButtons = false
   ShowPostNavLinks = true

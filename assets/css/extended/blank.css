@@ -1,4 +1,97 @@
 /*
+ * 墨水屏（E-ink）主题配色 — 精确对齐 Antigravity「Carta Stone」预设
+ * 全程零 #FFFFFF 纯白、零 #000000 纯黑
+ *
+ * 当前默认：Carta Stone（墨水屏原色）
+ *   主纸面 #EFEFE9 / 侧栏 #E5E6DF / 前景与强调色 #2B2B2B
+ *
+ * 其他可选纸面预设（如需切换，直接替换下方 :root 变量即可）：
+ *   暖调阅读灯纸色：主纸面 #F5F1E6 / 侧栏 #EDE6D6
+ *   护眼浅灰纸：主纸面 #EAEAEA / 侧栏 #E0E0DD
+ *   冷调电子墨水：主纸面 #F4F4F4 / 侧栏 #EAEAEA
+ */
+:root {
+    --theme: #EFEFE9;
+    --entry: #EFEFE9;
+    --sidebar-bg: #E5E6DF;
+    --primary: #2B2B2B;
+    --secondary: #62625D;
+    --tertiary: #DDDED6;
+    --content: #2B2B2B;
+    --code-block-bg: #E5E6DF;
+    --code-bg: #E5E6DF;
+    --border: #D0D1C9;
+    --border-strong: #3A3A3A;
+    color-scheme: light;
+}
+
+/* 夜间反白墨水屏深色模式（同样零纯黑纯白） */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+    --theme: #1E1E1E;
+    --entry: #1E1E1E;
+    --sidebar-bg: #262626;
+    --primary: #D8D8D8;
+    --secondary: #9A9A9A;
+    --tertiary: #2E2E2E;
+    --content: #CFCFCF;
+    --code-block-bg: #262626;
+    --code-bg: #2A2A2A;
+    --border: #444444;
+    --border-strong: #B0B0B0;
+    color-scheme: dark;
+}
+
+/* 列表页统一主纸面底色 */
+body,
+.list {
+    background: var(--theme);
+    color: var(--primary);
+}
+
+/* 纸张纤维物理纹理（纯离线内联 SVG feTurbulence，不拦截点击） */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    mix-blend-mode: multiply;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 220px 220px;
+}
+
+:root[data-theme="dark"] body::before,
+[data-theme="dark"] body::before {
+    mix-blend-mode: screen;
+    opacity: 0.022;
+}
+
+/* 零阴影 / 零毛玻璃 / 克制 1px 线框语言 */
+.post-entry,
+.post-single,
+.home-sidebar,
+.tag-item,
+.post-tags a,
+.my-pagination a,
+.paginav,
+.paginav a,
+.top-link,
+.custom-theme-toggle,
+.sidebar-action-icon,
+.lang-text-toggle,
+.post-content pre,
+.post-content .highlight {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/*
  * 全站字体覆盖
  * 回退顺序：霞鹜文楷 → 苹方 → 微软雅黑 → 无衬线
  */
@@ -11,6 +104,15 @@ body {
 h1, h2, h3, h4, h5, h6 {
     font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif;
     font-weight: 500;
+    color: var(--primary);
+}
+
+/* 侧栏：浅灰纸面 + 1px 圆角线框 */
+.home-sidebar {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
 }
 
 .site-header-row {
@@ -46,13 +148,15 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--primary);
     text-decoration: none;
     border-radius: 999px;
-    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
     flex-shrink: 0;
 }
 
 .sidebar-action-icon:hover,
 .custom-theme-toggle:hover {
     background: var(--tertiary);
+    border-color: var(--border-strong);
 }
 
 .lang-text-toggle {
@@ -65,7 +169,8 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--primary);
     text-decoration: none;
     border-radius: 999px;
-    transition: all 0.2s ease;
+    border: 1px solid var(--border);
+    transition: background 0.15s ease, border-color 0.15s ease;
     white-space: nowrap;
     font-size: 0.95rem;
     font-weight: 600;
@@ -74,12 +179,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .lang-text-toggle:hover {
     background: var(--tertiary);
+    border-color: var(--border-strong);
 }
 
 .custom-theme-toggle {
     position: relative;
     background: none;
-    border: none;
     cursor: pointer;
 }
 
@@ -101,6 +206,23 @@ html[data-theme="dark"] .theme-icon-moon {
     display: none;
 }
 
+/* 细线胶囊标签（参考墨水屏卡片风格） */
+.tag-item,
+.post-tags a {
+    background: transparent !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 999px !important;
+    color: var(--primary) !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tag-item:hover,
+.post-tags a:hover {
+    background: var(--tertiary) !important;
+    border-color: var(--border-strong) !important;
+    opacity: 1 !important;
+}
+
 .tag-count {
     color: var(--secondary);
 }
@@ -120,4 +242,107 @@ html[data-theme="dark"] .theme-icon-moon {
 .sidebar-icon-links svg {
     width: 1.15rem;
     height: 1.15rem;
+}
+
+/* 分页、返回顶部与上下篇：1px 线框 */
+.my-pagination a,
+.paginav a,
+.top-link {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--primary);
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.my-pagination a:hover,
+.paginav a:hover,
+.top-link:hover {
+    background: var(--tertiary);
+    border-color: var(--border-strong);
+}
+
+.paginav {
+    background: transparent;
+    border: none;
+}
+
+.top-link {
+    background: var(--sidebar-bg);
+}
+
+/* 正文链接与引用块：黑白灰三阶克制配色 */
+.post-content a {
+    color: var(--primary);
+    box-shadow: none !important;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+}
+
+.post-content a:hover {
+    text-decoration-color: var(--primary);
+}
+
+.post-content blockquote {
+    border-inline-start: 2px solid var(--border-strong);
+    background: var(--sidebar-bg);
+    color: var(--content);
+    padding: 0.85rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+}
+
+/* 行内代码与代码块：浅灰纸底 + 1px 细线边框 */
+.post-content code {
+    background: var(--code-bg);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.post-content pre,
+.post-content .highlight {
+    background: var(--code-block-bg) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.post-content pre code,
+.post-content .highlight code {
+    background: transparent !important;
+    color: var(--primary) !important;
+    border: none !important;
+}
+
+/* 表格：1px 印刷细线 */
+.post-content table th,
+.post-content table td {
+    border: 1px solid var(--border);
+    color: var(--content);
+}
+
+.post-content table th {
+    background: var(--sidebar-bg);
+}
+
+.footer {
+    color: var(--secondary);
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+}
+
+.footer a {
+    color: var(--primary);
+    border-bottom-color: var(--border);
+}
+
+.footer a:hover {
+    border-bottom-color: var(--border-strong);
+}
+
+@media (max-width: 900px) {
+    .home-sidebar {
+        padding: 1.25rem;
+    }
 }

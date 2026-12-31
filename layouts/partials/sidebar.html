@@ -83,7 +83,7 @@
   {{- $pairedHome := "" -}}
   {{- range site.Home.AllTranslations -}}
     {{- if ne .Lang $.Lang -}}
-      {{- $pairedHome = .RelPermalink -}}
+      {{- $pairedHome = .Permalink -}}
     {{- end -}}
   {{- end -}}
   <div class="sidebar-counter">
